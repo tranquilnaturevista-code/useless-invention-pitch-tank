@@ -20,6 +20,9 @@ LINE = (
 
 
 def main() -> None:
+    # The pitch must stay a single line: a stray newline would break
+    # the competition's one-line gate, so fail fast before writing.
+    assert "\n" not in LINE and "\r" not in LINE, "pitch must be one line"
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
